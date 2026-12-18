@@ -73,8 +73,27 @@ bool BlueXImGui_HandleEvent(const SDL_Event &Event)
 	}
 	if(!g_Open.load())
 		return false;
-	if(Event.type == SDL_SYSWMEVENT || Event.type == SDL_USEREVENT)
+	bool Capture = false;
+	switch(Event.type)
+	{
+	case SDL_KEYDOWN:
+	case SDL_KEYUP:
+	case SDL_TEXTINPUT:
+	case SDL_TEXTEDITING:
+	case SDL_MOUSEMOTION:
+	case SDL_MOUSEBUTTONDOWN:
+	case SDL_MOUSEBUTTONUP:
+	case SDL_MOUSEWHEEL:
+	case SDL_FINGERDOWN:
+	case SDL_FINGERUP:
+	case SDL_FINGERMOTION:
+		Capture = true;
+		break;
+	case SDL_WINDOWEVENT:
+		break;
+	default:
 		return false;
+	}
 #if SDL_VERSION_ATLEAST(2, 0, 22)
 	if(Event.type == SDL_TEXTEDITING_EXT)
 		return false;
@@ -84,7 +103,7 @@ bool BlueXImGui_HandleEvent(const SDL_Event &Event)
 		if(g_Events.size() < 512)
 			g_Events.push_back(Event);
 	}
-	return g_CaptureInput.load();
+	return Capture && g_CaptureInput.load();
 }
 
 void BlueXImGui_Render(SDL_Window *pWindow)
