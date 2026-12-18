@@ -20,6 +20,12 @@ jobs:
         with:
           submodules: recursive
 
+      - name: Checkout DDNet dependency bundle
+        uses: actions/checkout@v5
+        with:
+          repository: ddnet/ddnet-libs
+          path: ddnet-libs
+
       - name: Set up MSVC
         uses: ilammy/msvc-dev-cmd@v1
         with:
