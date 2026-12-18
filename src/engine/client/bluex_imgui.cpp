@@ -15,6 +15,8 @@ std::deque<SDL_Event> g_Events;
 std::atomic_bool g_Open{false};
 std::atomic_bool g_CaptureInput{false};
 bool g_Initialized = false;
+bool g_PreviousRelativeMouseMode = false;
+int g_PreviousCursorState = SDL_ENABLE;
 
 void ApplyBlueXStyle()
 {
@@ -67,8 +69,21 @@ bool BlueXImGui_HandleEvent(const SDL_Event &Event)
 {
 	if(Event.type == SDL_KEYDOWN && Event.key.repeat == 0 && Event.key.keysym.scancode == SDL_SCANCODE_INSERT)
 	{
-		g_Open.store(!g_Open.load());
-		g_CaptureInput.store(g_Open.load());
+		const bool Open = !g_Open.load();
+		g_Open.store(Open);
+		g_CaptureInput.store(Open);
+		if(Open)
+		{
+			g_PreviousRelativeMouseMode = SDL_GetRelativeMouseMode() == SDL_TRUE;
+			g_PreviousCursorState = SDL_ShowCursor(SDL_QUERY);
+			SDL_SetRelativeMouseMode(SDL_FALSE);
+			SDL_ShowCursor(SDL_ENABLE);
+		}
+		else
+		{
+			SDL_SetRelativeMouseMode(g_PreviousRelativeMouseMode ? SDL_TRUE : SDL_FALSE);
+			SDL_ShowCursor(g_PreviousCursorState);
+		}
 		return true;
 	}
 	if(!g_Open.load())
