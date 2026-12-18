@@ -51,7 +51,8 @@ void CMenus::RenderSettings(CUIRect MainView)
 		Localize("Sound"),
 		Localize("DDNet"),
 		Localize("Assets"),
-		Localize("Credits")};
+		Localize("Credits"),
+		"BALDYREX"};
 	static CButtonContainer s_aTabButtons[SETTINGS_LENGTH];
 
 	for(int i = 0; i < SETTINGS_LENGTH; i++)
@@ -119,6 +120,11 @@ void CMenus::RenderSettings(CUIRect MainView)
 	{
 		GameClient()->m_MenuBackground.ChangePosition(CMenuBackground::POS_SETTINGS_CREDITS);
 		RenderSettingsCredits(MainView);
+	}
+	else if(g_Config.m_UiSettingsPage == SETTINGS_BALDYREX)
+	{
+		GameClient()->m_MenuBackground.ChangePosition(CMenuBackground::POS_SETTINGS_GENERAL);
+		RenderSettingsBaldyrex(MainView);
 	}
 	else
 	{
@@ -400,4 +406,43 @@ bool CMenus::RenderHslaScrollbars(CUIRect *pRect, unsigned int *pColor, bool Alp
 		*pColor = Color.Pack(Alpha);
 	}
 	return PrevPackedColor != *pColor;
+}
+
+
+void CMenus::RenderSettingsBaldyrex(CUIRect MainView)
+{
+	CUIRect Row, Label;
+	MainView.HSplitTop(42.0f, &Row, &MainView);
+	Ui()->DoLabel(&Row, "BALDYREX CLIENT", 26.0f, TEXTALIGN_ML);
+	MainView.HSplitTop(8.0f, nullptr, &MainView);
+	MainView.HSplitTop(28.0f, &Row, &MainView);
+	Ui()->DoLabel(&Row, "CYBERPUNK PURPLE  |  CLIENT SETTINGS", 14.0f, TEXTALIGN_ML);
+	MainView.HSplitTop(18.0f, nullptr, &MainView);
+
+	MainView.HSplitTop(24.0f, &Row, &MainView);
+	Ui()->DoLabel(&Row, "Camera", 18.0f, TEXTALIGN_ML);
+	MainView.HSplitTop(8.0f, nullptr, &MainView);
+
+	static CButtonContainer s_DynamicCamera;
+	MainView.HSplitTop(24.0f, &Row, &MainView);
+	if(DoButton_CheckBox(&s_DynamicCamera, "Dynamic camera", g_Config.m_ClDyncam, &Row))
+		g_Config.m_ClDyncam ^= 1;
+
+	MainView.HSplitTop(5.0f, nullptr, &MainView);
+	static CButtonContainer s_SmoothCamera;
+	MainView.HSplitTop(24.0f, &Row, &MainView);
+	if(DoButton_CheckBox(&s_SmoothCamera, "Smooth dynamic camera", g_Config.m_ClDyncamSmoothness, &Row))
+	{
+		if(g_Config.m_ClDyncamSmoothness)
+			g_Config.m_ClDyncamSmoothness = 0;
+		else
+		{
+			g_Config.m_ClDyncamSmoothness = 50;
+			g_Config.m_ClDyncamStabilizing = 50;
+		}
+	}
+
+	MainView.HSplitTop(20.0f, nullptr, &MainView);
+	MainView.HSplitTop(40.0f, &Label, &MainView);
+	Ui()->DoLabel(&Label, "BALDYREX features are being added. More HUD, controls and profile options will appear here.", 13.0f, TEXTALIGN_ML);
 }
