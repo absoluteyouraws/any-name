@@ -2433,12 +2433,13 @@ void CMenus::UpdateColors()
 {
 	ms_GuiColor = color_cast<ColorRGBA>(ColorHSLA(g_Config.m_UiColor, true));
 
-	ms_ColorTabbarInactiveOutgame = ColorRGBA(0.0f, 0.0f, 0.0f, 0.25f);
-	ms_ColorTabbarActiveOutgame = ColorRGBA(0.0f, 0.0f, 0.0f, 0.5f);
-	ms_ColorTabbarHoverOutgame = ColorRGBA(1.0f, 1.0f, 1.0f, 0.25f);
+	// BALDYREX Cyberpunk Purple menu accents.
+	ms_ColorTabbarInactiveOutgame = ColorRGBA(0.12f, 0.04f, 0.20f, 0.72f);
+	ms_ColorTabbarActiveOutgame = ColorRGBA(0.42f, 0.12f, 0.72f, 0.92f);
+	ms_ColorTabbarHoverOutgame = ColorRGBA(0.72f, 0.38f, 1.0f, 0.48f);
 
-	const float ColorIngameScaleI = 0.5f;
-	const float ColorIngameScaleA = 0.2f;
+	const float ColorIngameScaleI = 0.72f;
+	const float ColorIngameScaleA = 0.48f;
 
 	ms_ColorTabbarInactiveIngame = ColorRGBA(
 		ms_GuiColor.r * ColorIngameScaleI,
