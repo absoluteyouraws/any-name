@@ -52,7 +52,7 @@ void CMenus::RenderSettings(CUIRect MainView)
 		Localize("DDNet"),
 		Localize("Assets"),
 		Localize("Credits"),
-		"BALDYREX"};
+		"BlueX"};
 	static CButtonContainer s_aTabButtons[SETTINGS_LENGTH];
 
 	for(int i = 0; i < SETTINGS_LENGTH; i++)
@@ -121,10 +121,10 @@ void CMenus::RenderSettings(CUIRect MainView)
 		GameClient()->m_MenuBackground.ChangePosition(CMenuBackground::POS_SETTINGS_CREDITS);
 		RenderSettingsCredits(MainView);
 	}
-	else if(g_Config.m_UiSettingsPage == SETTINGS_BALDYREX)
+	else if(g_Config.m_UiSettingsPage == SETTINGS_BLUEX)
 	{
 		GameClient()->m_MenuBackground.ChangePosition(CMenuBackground::POS_SETTINGS_GENERAL);
-		RenderSettingsBaldyrex(MainView);
+		RenderSettingsBlueX(MainView);
 	}
 	else
 	{
@@ -409,14 +409,14 @@ bool CMenus::RenderHslaScrollbars(CUIRect *pRect, unsigned int *pColor, bool Alp
 }
 
 
-void CMenus::RenderSettingsBaldyrex(CUIRect MainView)
+void CMenus::RenderSettingsBlueX(CUIRect MainView)
 {
 	CUIRect Row;
 	MainView.HSplitTop(38.0f, &Row, &MainView);
-	Ui()->DoLabel(&Row, "BALDYREX CLIENT", 26.0f, TEXTALIGN_ML);
+	Ui()->DoLabel(&Row, "BlueX CLIENT", 26.0f, TEXTALIGN_ML);
 	MainView.HSplitTop(4.0f, nullptr, &MainView);
 	MainView.HSplitTop(22.0f, &Row, &MainView);
-	Ui()->DoLabel(&Row, "CYBERPUNK PURPLE  |  CLIENT SETTINGS", 13.0f, TEXTALIGN_ML);
+	Ui()->DoLabel(&Row, "NEON BLUE  |  CLIENT SETTINGS", 13.0f, TEXTALIGN_ML);
 	MainView.HSplitTop(14.0f, nullptr, &MainView);
 
 	MainView.HSplitTop(26.0f, &Row, &MainView);
