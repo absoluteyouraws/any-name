@@ -411,29 +411,28 @@ bool CMenus::RenderHslaScrollbars(CUIRect *pRect, unsigned int *pColor, bool Alp
 
 void CMenus::RenderSettingsBaldyrex(CUIRect MainView)
 {
-	CUIRect Row, Label;
-	MainView.HSplitTop(42.0f, &Row, &MainView);
+	CUIRect Row;
+	MainView.HSplitTop(38.0f, &Row, &MainView);
 	Ui()->DoLabel(&Row, "BALDYREX CLIENT", 26.0f, TEXTALIGN_ML);
-	MainView.HSplitTop(8.0f, nullptr, &MainView);
-	MainView.HSplitTop(28.0f, &Row, &MainView);
-	Ui()->DoLabel(&Row, "CYBERPUNK PURPLE  |  CLIENT SETTINGS", 14.0f, TEXTALIGN_ML);
-	MainView.HSplitTop(18.0f, nullptr, &MainView);
+	MainView.HSplitTop(4.0f, nullptr, &MainView);
+	MainView.HSplitTop(22.0f, &Row, &MainView);
+	Ui()->DoLabel(&Row, "CYBERPUNK PURPLE  |  CLIENT SETTINGS", 13.0f, TEXTALIGN_ML);
+	MainView.HSplitTop(14.0f, nullptr, &MainView);
 
-	MainView.HSplitTop(24.0f, &Row, &MainView);
-	Ui()->DoLabel(&Row, "Camera", 18.0f, TEXTALIGN_ML);
-	MainView.HSplitTop(8.0f, nullptr, &MainView);
+	MainView.HSplitTop(26.0f, &Row, &MainView);
+	Ui()->DoLabel(&Row, "CAMERA", 18.0f, TEXTALIGN_ML);
+	MainView.HSplitTop(4.0f, nullptr, &MainView);
 
 	static CButtonContainer s_DynamicCamera;
 	MainView.HSplitTop(24.0f, &Row, &MainView);
 	if(DoButton_CheckBox(&s_DynamicCamera, "Dynamic camera", g_Config.m_ClDyncam, &Row))
 		g_Config.m_ClDyncam ^= 1;
 
-	MainView.HSplitTop(5.0f, nullptr, &MainView);
 	static CButtonContainer s_SmoothCamera;
 	MainView.HSplitTop(24.0f, &Row, &MainView);
-	if(DoButton_CheckBox(&s_SmoothCamera, "Smooth dynamic camera", g_Config.m_ClDyncamSmoothness, &Row))
+	if(DoButton_CheckBox(&s_SmoothCamera, "Smooth dynamic camera", g_Config.m_ClDyncamSmoothness > 0, &Row))
 	{
-		if(g_Config.m_ClDyncamSmoothness)
+		if(g_Config.m_ClDyncamSmoothness > 0)
 			g_Config.m_ClDyncamSmoothness = 0;
 		else
 		{
@@ -441,8 +440,59 @@ void CMenus::RenderSettingsBaldyrex(CUIRect MainView)
 			g_Config.m_ClDyncamStabilizing = 50;
 		}
 	}
+	MainView.HSplitTop(12.0f, nullptr, &MainView);
 
-	MainView.HSplitTop(20.0f, nullptr, &MainView);
-	MainView.HSplitTop(40.0f, &Label, &MainView);
-	Ui()->DoLabel(&Label, "BALDYREX features are being added. More HUD, controls and profile options will appear here.", 13.0f, TEXTALIGN_ML);
+	MainView.HSplitTop(26.0f, &Row, &MainView);
+	Ui()->DoLabel(&Row, "HUD", 18.0f, TEXTALIGN_ML);
+	MainView.HSplitTop(4.0f, nullptr, &MainView);
+
+	static CButtonContainer s_Hud;
+	MainView.HSplitTop(24.0f, &Row, &MainView);
+	if(DoButton_CheckBox(&s_Hud, "Show HUD", g_Config.m_ClShowhud, &Row))
+		g_Config.m_ClShowhud ^= 1;
+
+	static CButtonContainer s_HudHealthAmmo;
+	MainView.HSplitTop(24.0f, &Row, &MainView);
+	if(DoButton_CheckBox(&s_HudHealthAmmo, "Health and ammo", g_Config.m_ClShowhudHealthAmmo, &Row))
+		g_Config.m_ClShowhudHealthAmmo ^= 1;
+
+	static CButtonContainer s_HudScore;
+	MainView.HSplitTop(24.0f, &Row, &MainView);
+	if(DoButton_CheckBox(&s_HudScore, "Score", g_Config.m_ClShowhudScore, &Row))
+		g_Config.m_ClShowhudScore ^= 1;
+
+	static CButtonContainer s_HudTimer;
+	MainView.HSplitTop(24.0f, &Row, &MainView);
+	if(DoButton_CheckBox(&s_HudTimer, "Race timer", g_Config.m_ClShowhudTimer, &Row))
+		g_Config.m_ClShowhudTimer ^= 1;
+
+	static CButtonContainer s_HudSpectators;
+	MainView.HSplitTop(24.0f, &Row, &MainView);
+	if(DoButton_CheckBox(&s_HudSpectators, "Spectator count", g_Config.m_ClShowhudSpectatorCount, &Row))
+		g_Config.m_ClShowhudSpectatorCount ^= 1;
+
+	static CButtonContainer s_HudJumps;
+	MainView.HSplitTop(24.0f, &Row, &MainView);
+	if(DoButton_CheckBox(&s_HudJumps, "Jumps indicator", g_Config.m_ClShowhudJumpsIndicator, &Row))
+		g_Config.m_ClShowhudJumpsIndicator ^= 1;
+
+	static CButtonContainer s_HudPosition;
+	MainView.HSplitTop(24.0f, &Row, &MainView);
+	if(DoButton_CheckBox(&s_HudPosition, "Player position", g_Config.m_ClShowhudPlayerPosition, &Row))
+		g_Config.m_ClShowhudPlayerPosition ^= 1;
+
+	static CButtonContainer s_HudSpeed;
+	MainView.HSplitTop(24.0f, &Row, &MainView);
+	if(DoButton_CheckBox(&s_HudSpeed, "Player speed", g_Config.m_ClShowhudPlayerSpeed, &Row))
+		g_Config.m_ClShowhudPlayerSpeed ^= 1;
+
+	static CButtonContainer s_HudAngle;
+	MainView.HSplitTop(24.0f, &Row, &MainView);
+	if(DoButton_CheckBox(&s_HudAngle, "Aim angle", g_Config.m_ClShowhudPlayerAngle, &Row))
+		g_Config.m_ClShowhudPlayerAngle ^= 1;
+
+	static CButtonContainer s_Fps;
+	MainView.HSplitTop(24.0f, &Row, &MainView);
+	if(DoButton_CheckBox(&s_Fps, "FPS counter", g_Config.m_ClShowfps, &Row))
+		g_Config.m_ClShowfps ^= 1;
 }
