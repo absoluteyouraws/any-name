@@ -8,12 +8,15 @@ on:
 permissions:
   contents: read
 
+env:
+  CARGO_HTTP_MULTIPLEXING: false
+
 jobs:
   build-windows:
     runs-on: windows-latest
     steps:
-      - name: Checkout source
-        uses: actions/checkout@v4
+      - name: Checkout source and bundled libraries
+        uses: actions/checkout@v5
         with:
           submodules: recursive
 
@@ -22,28 +25,27 @@ jobs:
         with:
           arch: x64
 
-      - name: Install Ninja
-        uses: seanmiddleditch/gha-setup-ninja@v5
-
-      - name: Configure
-        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DPREFER_BUNDLED_LIBS=ON -DDOWNLOAD_GTEST=OFF
-
-      - name: Build client
-        run: cmake --build build --config Release --target game-client
-
-      - name: Collect executable and game data
+      - name: Build release client and server
         shell: pwsh
         run: |
+          cmake -S . -B release -A x64 -DEXCEPTION_HANDLING=ON -DVULKAN=ON -DCMAKE_BUILD_TYPE=Release -DDOWNLOAD_GTEST=ON -DCMAKE_RUNTIME_OUTPUT_DIRECTORY_RELEASE=.
+          if ($LASTEXITCODE -ne 0) { throw "CMake configure failed." }
+          cmake --build release --config Release --target everything
+          if ($LASTEXITCODE -ne 0) { throw "DDNet build failed." }
+
+      - name: Package client
+        shell: pwsh
+        run: |
+          cmake --build release --config Release --target package_default
+          if ($LASTEXITCODE -ne 0) { throw "Packaging failed." }
           New-Item -ItemType Directory -Force -Path dist | Out-Null
-          $exe = Get-ChildItem -Path build -Filter DDNet.exe -Recurse | Select-Object -First 1
-          if (-not $exe) { throw "DDNet.exe was not produced by the build." }
-          Copy-Item $exe.FullName dist/DDNet.exe
-          Copy-Item -Recurse data dist/data
+          Get-ChildItem release -Filter "*-win64.zip" -Recurse | Copy-Item -Destination dist
+          if (-not (Get-ChildItem dist -Filter "*.zip")) { throw "Windows package ZIP was not produced." }
 
       - name: Upload Windows client
         uses: actions/upload-artifact@v4
         with:
           name: BALDYREX-Windows-x64
-          path: dist/
+          path: dist/*.zip
           if-no-files-found: error
           retention-days: 14
