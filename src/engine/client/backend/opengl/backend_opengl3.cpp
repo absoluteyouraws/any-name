@@ -1,5 +1,7 @@
 #include "backend_opengl3.h"
 
+#include <engine/client/bluex_imgui.h>
+
 #include <base/detect.h>
 #include <base/log.h>
 
@@ -476,6 +478,7 @@ bool CCommandProcessorFragment_OpenGL3_3::Cmd_Init(const SCommand_Init *pCommand
 
 void CCommandProcessorFragment_OpenGL3_3::Cmd_Shutdown(const SCommand_Shutdown *pCommand)
 {
+	BlueXImGui_Shutdown();
 	glUseProgram(0);
 
 	m_pPrimitiveProgram->DeleteProgram();
