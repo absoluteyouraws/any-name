@@ -2566,6 +2566,18 @@ if(CLIENT)
   add_library(${TARGET_STEAMAPI} ${STEAMAPI_KIND} ${STEAMAPI_SRC})
   list(APPEND TARGETS_OWN ${TARGET_STEAMAPI})
 
+  # BlueX: pin Dear ImGui and compile its SDL2/OpenGL3 backends into the client.
+  include(FetchContent)
+  FetchContent_Declare(bluex_imgui
+    GIT_REPOSITORY https://github.com/ocornut/imgui.git
+    GIT_TAG v1.91.9b
+    GIT_SHALLOW TRUE
+  )
+  FetchContent_GetProperties(bluex_imgui)
+  if(NOT bluex_imgui_POPULATED)
+    FetchContent_Populate(bluex_imgui)
+  endif()
+
   set_src(ENGINE_CLIENT GLOB_RECURSE src/engine/client
     # tidy-alphabetical-start
     backend/backend_base.cpp
@@ -2925,7 +2937,15 @@ if(CLIENT)
     src/generated/client_data7.h
     # tidy-alphabetical-end
   )
-  set(CLIENT_SRC ${ENGINE_CLIENT} ${PLATFORM_CLIENT} ${GAME_CLIENT} ${GAME_EDITOR} ${GAME_MAP} ${GAME_GENERATED_CLIENT})
+  set(BLUEX_IMGUI_SRC
+    ${bluex_imgui_SOURCE_DIR}/imgui.cpp
+    ${bluex_imgui_SOURCE_DIR}/imgui_draw.cpp
+    ${bluex_imgui_SOURCE_DIR}/imgui_tables.cpp
+    ${bluex_imgui_SOURCE_DIR}/imgui_widgets.cpp
+    ${bluex_imgui_SOURCE_DIR}/backends/imgui_impl_sdl2.cpp
+    ${bluex_imgui_SOURCE_DIR}/backends/imgui_impl_opengl3.cpp
+  )
+  set(CLIENT_SRC ${ENGINE_CLIENT} ${PLATFORM_CLIENT} ${GAME_CLIENT} ${GAME_EDITOR} ${GAME_MAP} ${GAME_GENERATED_CLIENT} ${BLUEX_IMGUI_SRC})
 
   set(DEPS_CLIENT ${DEPS} ${GLEW_DEP})
 
@@ -3068,6 +3088,8 @@ if(CLIENT)
     ${OPUS_INCLUDE_DIRS}
     ${PNG_INCLUDE_DIRS}
     ${SDL2_INCLUDE_DIRS}
+    ${bluex_imgui_SOURCE_DIR}
+    ${bluex_imgui_SOURCE_DIR}/backends
     ${WAVPACK_INCLUDE_DIRS}
     # tidy-alphabetical-end
 
