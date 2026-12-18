@@ -28,7 +28,7 @@ jobs:
       - name: Build release client and server
         shell: pwsh
         run: |
-          cmake -S . -B release -A x64 -DEXCEPTION_HANDLING=ON -DVULKAN=ON -DCMAKE_BUILD_TYPE=Release -DDOWNLOAD_GTEST=ON -DCMAKE_RUNTIME_OUTPUT_DIRECTORY_RELEASE=.
+          cmake -S . -B release -A x64 -DEXCEPTION_HANDLING=OFF -DVULKAN=OFF -DCMAKE_BUILD_TYPE=Release -DDOWNLOAD_GTEST=ON -DCMAKE_RUNTIME_OUTPUT_DIRECTORY_RELEASE=.
           if ($LASTEXITCODE -ne 0) { throw "CMake configure failed." }
           cmake --build release --config Release --target everything
           if ($LASTEXITCODE -ne 0) { throw "DDNet build failed." }
