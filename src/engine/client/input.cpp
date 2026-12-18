@@ -1,6 +1,7 @@
 /* (c) Magnus Auvinen. See licence.txt in the root of the distribution for more information. */
 /* If you are missing that file, acquire a complete release at teeworlds.com.                */
 #include "input.h"
+#include "bluex_imgui.h"
 
 #include <base/dbg.h>
 #include <base/log.h>
@@ -749,6 +750,9 @@ int CInput::Update()
 
 	while(SDL_PollEvent(&Event))
 	{
+		const bool BlueXCaptureInput = BlueXImGui_HandleEvent(Event);
+		if(BlueXCaptureInput)
+			continue;
 		switch(Event.type)
 		{
 		case SDL_SYSWMEVENT:
