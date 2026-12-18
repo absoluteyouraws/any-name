@@ -2945,7 +2945,8 @@ if(CLIENT)
     ${bluex_imgui_SOURCE_DIR}/backends/imgui_impl_sdl2.cpp
     ${bluex_imgui_SOURCE_DIR}/backends/imgui_impl_opengl3.cpp
   )
-  set(CLIENT_SRC ${ENGINE_CLIENT} ${PLATFORM_CLIENT} ${GAME_CLIENT} ${GAME_EDITOR} ${GAME_MAP} ${GAME_GENERATED_CLIENT} ${BLUEX_IMGUI_SRC})
+  # Explicitly add the BlueX bridge; ENGINE_CLIENT's curated source list does not include it.
+  set(CLIENT_SRC ${ENGINE_CLIENT} ${PLATFORM_CLIENT} ${GAME_CLIENT} ${GAME_EDITOR} ${GAME_MAP} ${GAME_GENERATED_CLIENT} ${BLUEX_IMGUI_SRC} src/engine/client/bluex_imgui.cpp)
 
   set(DEPS_CLIENT ${DEPS} ${GLEW_DEP})
 
