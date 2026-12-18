@@ -26,6 +26,7 @@
 #endif
 
 #include "backend_sdl.h"
+#include "bluex_imgui.h"
 
 #if defined(CONF_HEADLESS_CLIENT)
 #include "backend/null/backend_null.h"
@@ -69,7 +70,10 @@ void CCommandProcessorFragment_SDL::Cmd_Shutdown(const SCommand_Shutdown *pComma
 void CCommandProcessorFragment_SDL::Cmd_Swap(const CCommandBuffer::SCommand_Swap *pCommand)
 {
 	if(m_GLContext)
+	{
+		BlueXImGui_Render(m_pWindow);
 		SDL_GL_SwapWindow(m_pWindow);
+	}
 }
 
 void CCommandProcessorFragment_SDL::Cmd_VSync(const CCommandBuffer::SCommand_VSync *pCommand)
