@@ -495,4 +495,34 @@ void CMenus::RenderSettingsBaldyrex(CUIRect MainView)
 	MainView.HSplitTop(24.0f, &Row, &MainView);
 	if(DoButton_CheckBox(&s_Fps, "FPS counter", g_Config.m_ClShowfps, &Row))
 		g_Config.m_ClShowfps ^= 1;
+
+	MainView.HSplitTop(14.0f, nullptr, &MainView);
+	MainView.HSplitTop(26.0f, &Row, &MainView);
+	Ui()->DoLabel(&Row, "PLAYER & INTERFACE", 18.0f, TEXTALIGN_ML);
+	MainView.HSplitTop(4.0f, nullptr, &MainView);
+
+	static CButtonContainer s_NamePlates;
+	MainView.HSplitTop(24.0f, &Row, &MainView);
+	if(DoButton_CheckBox(&s_NamePlates, "Player name plates", g_Config.m_ClNamePlates, &Row))
+		g_Config.m_ClNamePlates ^= 1;
+
+	static CButtonContainer s_NamePlateIds;
+	MainView.HSplitTop(24.0f, &Row, &MainView);
+	if(DoButton_CheckBox(&s_NamePlateIds, "Client IDs on name plates", g_Config.m_ClNamePlatesIds, &Row))
+		g_Config.m_ClNamePlatesIds ^= 1;
+
+	static CButtonContainer s_Direction;
+	MainView.HSplitTop(24.0f, &Row, &MainView);
+	if(DoButton_CheckBox(&s_Direction, "Show player key presses", g_Config.m_ClShowDirection != 0, &Row))
+		g_Config.m_ClShowDirection = g_Config.m_ClShowDirection == 0 ? 1 : 0;
+
+	static CButtonContainer s_Chat;
+	MainView.HSplitTop(24.0f, &Row, &MainView);
+	if(DoButton_CheckBox(&s_Chat, "Show chat", g_Config.m_ClShowChat != 0, &Row))
+		g_Config.m_ClShowChat = g_Config.m_ClShowChat == 0 ? 1 : 0;
+
+	static CButtonContainer s_Emotes;
+	MainView.HSplitTop(24.0f, &Row, &MainView);
+	if(DoButton_CheckBox(&s_Emotes, "Show player emotes", g_Config.m_ClShowEmotes, &Row))
+		g_Config.m_ClShowEmotes ^= 1;
 }
